@@ -47,7 +47,7 @@ nav button.on{color:var(--ac)}
 .dy{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
 .dy button{border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:4px 8px;font-size:12px}
 .dy button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-#ts{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none}
+#ts{z-index:99999;position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:8px 16px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none}
 #ts.s{opacity:1}
 
 :root{--ac2:#f08c00;--sh:0 2px 10px #0001}
@@ -174,6 +174,10 @@ nav button.on span{transform:translateY(-1px) scale(1.08)}
 .useg button.on{color:#fff}.useg svg{flex:none}
 .usp{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:11px;background:var(--ac);transform:translateX(calc(var(--i,0)*100%));transition:transform .26s cubic-bezier(.3,.8,.3,1)}
 .us{cursor:pointer;transition:border-color .2s}.us.on{border-color:var(--ac)}
+#ub{display:none}#ub.on{display:flex;position:fixed;left:0;right:0;z-index:9;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:14px}
+#ub button{flex:1;background:none;border:0;padding:7px 4px 6px;font-weight:600;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+#ub button.on{color:var(--ac)}#ub button span{display:flex}#ub svg{width:20px;height:20px}
+body.hasub{padding-bottom:150px}
 @media (prefers-reduced-motion:reduce){#nbi,.usp,nav button span{transition:none}}
 /* ---- stock page: publish buttons + real schedule count ---- */
 .bellrow .bts{display:flex;align-items:center;gap:7px}
@@ -229,7 +233,7 @@ nav button.on span{transform:translateY(-1px) scale(1.08)}
 .sbar{position:absolute;left:0;bottom:0;height:3px;border-radius:0 3px 3px 0;background:var(--c);transition:width .6s cubic-bezier(.3,.8,.3,1)}
 .smr:active{transform:scale(.99)}
 </style></head><body>
-<div id="app"></div><div id="ts"></div><div id="md"></div><div id="un"></div><div id="sy" data-a="sy"></div><div id="pf" data-a="pfo"></div>
+<div id="app"></div><div id="ts"></div><div id="md"></div><div id="un"></div><div id="ub" class="nosw"></div><div id="sy" data-a="sy"></div><div id="pf" data-a="pfo"></div>
 <nav><button data-a="v" data-v="h" id="nh"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>ক্রিয়েট</button><button data-a="v" data-v="e" id="ne"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0112 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></span>এলিমেন্ট</button><button data-a="v" data-v="u" id="nu"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></svg></span>পাবলিশ</button><button data-a="v" data-v="s" id="ns"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>সেটিং</button><i id="nbi"></i></nav>
 <script>
 let PR={};try{PR=JSON.parse(localStorage.getItem('vm1pref'))||{}}catch(e){}
@@ -421,7 +425,7 @@ function gsheet(){const g=S.gr.find(x=>x.id===EG)||S.gr[0],on=g.id==='pin'||(g.t
 /* ===== ভিডিও টপিক ব্যাংক (এলিমেন্ট → 💡 ভিডিও টপিক) ===== */
 let TPF='',TPX={};
 const TPG='সাধারণ',tpAll=()=>S.it.filter(i=>i.g==='top'),tpNorm=x=>String(x||'').trim().toLowerCase();
-function tpFind(k){k=String(k||'').trim();if(!k)return '';const u=k.toUpperCase(),a=S.slots.find(x=>String(x.up||'').trim().toUpperCase()===u);if(a)return a.id;const l=k.toLowerCase(),b=S.slots.find(x=>String(x.name||'').trim().toLowerCase()===l)||S.slots.find(x=>String(x.name||'').toLowerCase().includes(l));return b?b.id:null}
+function tpFind(k){k=String(k||'').trim();if(!k)return '';const u=k.toUpperCase(),a=S.slots.find(x=>String(x.up||'').trim().toUpperCase()===u);if(a)return a.id;const ini=x=>String(x.name||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase(),ib=S.slots.find(x=>ini(x)===u);if(ib)return ib.id;const l=k.toLowerCase(),b=S.slots.find(x=>String(x.name||'').trim().toLowerCase()===l)||(l.length>=3?S.slots.find(x=>String(x.name||'').toLowerCase().includes(l)):null);return b?b.id:null}
 function tpParse(txt,defSlot){const out=[],miss=new Set();let slot=defSlot||'',grp=TPG,ign=0;
  String(txt||'').split(/\r?\n/).forEach(raw=>{let l=raw.trim();if(!l||/^(\/\/|--)/.test(l))return;
   if(ign){if(/^[#@]/.test(l))ign=0;else return}
@@ -529,6 +533,20 @@ const upFmt=d=>d?new Date(d).toLocaleString('bn-BD',{timeZone:'Asia/Dhaka',day:'
 async function upRpc(fn,body){const k=UPK(),r=await fetch(k.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:k.key,'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j}
 async function upCmd(c,video,data){try{await upRpc('ap_dash_cmd',{p_pin:UPK().pin,p_cmd:c,p_video:video||null,p_data:data||{}});await upLoad(1);if(document.getElementById('bsh'))bellSheet();return true}catch(e){toast('❌ '+e.message);return false}}
 async function upLoad(quiet){const k=UPK();if(!k.pin)return;try{UP.S=await upRpc('ap_dash_state',{p_pin:k.pin});UP.err='';upStock()}catch(e){UP.err=e.message;if(!quiet)toast('❌ '+e.message)}if((V==='u'||V==='h')&&!MD)render()}
+const ugBox=()=>{const r=UP.gr;if(!r)return '';const c=r.busy?'var(--mu)':r.ok?'var(--ok)':'var(--rd)';return `<div id="ugres" style="margin-top:8px;padding:10px 12px;border-radius:10px;border:1px solid ${c};color:${c};font-size:13px;line-height:1.6;white-space:pre-line">${r.busy?'⏳ যাচাই হচ্ছে…':esc(r.m)}</div>`};
+const ugRe=()=>{if(V==='u'&&!MD)render()};
+const ugErr=m=>{m=String(m||'');if(/bad credentials/i.test(m))return 'টোকেন ভুল বা মেয়াদ শেষ';if(/not found/i.test(m))return 'রিপো/ফাইল পাওয়া যায়নি — রিপোর নাম ঠিক আছে কি? টোকেনে এই রিপোর অনুমতি আছে কি?';if(/not accessible|forbidden|permission/i.test(m))return 'টোকেনে অনুমতি নেই — Actions: Read and write দাও';if(/failed to fetch|network|load failed/i.test(m))return 'ইন্টারনেট সংযোগ নেই';if(/rate limit/i.test(m))return 'GitHub রেট লিমিট — একটু পরে চেষ্টা করো';return m};
+async function ugSave(){const q=k=>{const el=document.querySelector('[data-ug='+k+']');return (el?el.value:((UP.gd||{})[k]||'')).trim()};
+ const repo=q('gh_repo'),ref=q('gh_ref')||'main',tok=q('gh_token');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ if(!tok){UP.gr={ok:0,m:'❌ টোকেন পেস্ট করো'};toast('❌ টোকেন পেস্ট করো');ugRe();return}
+ if(!/^[^\/\s]+\/[^\/\s]+$/.test(repo)){UP.gr={ok:0,m:'❌ রিপো owner/name আকারে লেখো'};toast('❌ রিপোর নাম ঠিক নয়');ugRe();return}
+ localStorage.gh_repo=repo;localStorage.gh_ref=ref;localStorage.gh_token=tok;UP.gd=null;UP.gr={busy:1};ugRe();
+ const ok=[];try{await upGh('');ok.push('✓ রিপো পাওয়া গেছে: '+repo);
+  await upGh('/actions/workflows/publish.yml');ok.push('✓ ওয়ার্কফ্লো publish.yml আছে');
+  const j=await upGh('/actions/runs?per_page=1');UP.run=(j.workflow_runs||[])[0]||null;ok.push(UP.run?'✓ সর্বশেষ রান: '+(UP.run.status==='completed'?(UP.run.conclusion||'শেষ'):'চলছে'):'✓ এখনো কোনো রান নেই');
+  UP.gr={ok:1,m:'✅ সংযোগ ঠিক আছে\n'+ok.join('\n')};toast('✅ সেভ হয়েছে, সংযোগ ঠিক আছে',2600)}
+ catch(e){const m=ugErr(e.message);UP.gr={ok:0,m:'❌ '+m+(ok.length?'\n'+ok.join('\n'):'')+'\n(টোকেন সেভ করা আছে, ঠিক করে আবার চাপো)'};toast('❌ '+m,3800)}
+ ugRe()}
 async function upGh(path,opt){const g=upGH();if(!g.token)throw new Error('GitHub টোকেন দিন (পাবলিশ → সেটিংস)');const r=await fetch('https://api.github.com/repos/'+g.repo+path,Object.assign({},opt,{headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}}));if(r.status===204)return null;const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||('HTTP '+r.status));return j}
 let UPPT=0;
 const upRes=ok=>{UP.runRes={b:UP.runB,ok};upRR();setTimeout(()=>{UP.runRes=null;upRR()},4000)};
@@ -562,11 +580,11 @@ function upStats(){const rows=UP.S.stats||[],by={},hrs={};rows.forEach(r=>{(by[r
 function upLogs(){return `<div class="uc">${(UP.S.logs||[]).map(l=>`<div class="ual ${l.level}">${esc(l.message)}<div class="mu2">${esc(l.title||'')} · ${upFmt(l.created_at)}</div></div>`).join('')||'<div class="mu2">কিছু নেই</div>'}</div>`}
 const upSw=(k,label)=>`<div class="arw"><b style="font-weight:500">${label}</b><button class="tgl${upCfg(k)===true?' on':''}" data-a="uset" data-k="${k}" aria-label="${esc(label)}"></button></div>`;
 const upNum=(k,label)=>`<label class="uf">${label}<input class="ui" type="number" value="${esc(upCfg(k))}" data-uk="${k}" data-ut="n"></label>`;
-function upSet(){const times=[].concat(upCfg('default_times')).join(', '),g=upGH(),opt=(k,vals)=>vals.map(o=>`<option ${upCfg(k)===o?'selected':''}>${o}</option>`).join('');
+function upSet(){const times=[].concat(upCfg('default_times')).join(', '),g=Object.assign({},upGH(),UP.gd||{}),opt=(k,vals)=>vals.map(o=>`<option ${upCfg(k)===o?'selected':''}>${o}</option>`).join('');
  return `<div class="uc"><b>প্রকাশ</b><label class="uf">ডিফল্ট প্রাইভেসি<select class="ui" data-uk="privacy">${opt('privacy',['private','unlisted','public'])}</select></label><label class="uf">মোড<select class="ui" data-uk="publish_mode"><option value="now" ${upCfg('publish_mode')==='now'?'selected':''}>now — সাথে সাথে</option><option value="schedule" ${upCfg('publish_mode')==='schedule'?'selected':''}>schedule — খালি স্লটে</option></select></label><label class="uf">ডিফল্ট সময় (যেমন 19:00, 21:00)<input class="ui" value="${esc(times)}" data-uk="default_times" data-ut="t"></label>${upNum('daily_limit','দৈনিক সর্বোচ্চ আপলোড')}${upNum('max_per_run','প্রতি রানে সর্বোচ্চ')}${upNum('flop_views','ফ্লপ ধরার ভিউ (৪৮ ঘণ্টায়)')}</div>
  <div class="uc"><b>স্মার্ট ফিচার</b>${upSw('require_approval','আপলোডের আগে অনুমোদন')}${upSw('ai_enabled','AI টাইটেল/বর্ণনা/ট্যাগ')}${upSw('best_time','সেরা সময় নিজে বাছা')}${upSw('auto_retitle','ফ্লপ হলে নিজে টাইটেল বদলানো')}${upSw('fb_enabled','Facebook Reels')}</div>
  <div class="uc"><b>আপলোডারের চ্যানেল</b><div class="mu2">কোড = ফাইলের নামের শুরু (MB চেইন..., MB_...)। অ্যাপের চ্যানেলের সাথে মেলাতে "অ্যাপ মিল" অংশ দেখো।</div>${(UP.S.channels||[]).map(c=>`<div class="arw"><span><b>${esc(c.code)}</b> <span class="mu2">${esc((c.publish_times||[]).join(', ')||'ডিফল্ট সময়')}</span></span><button class="ib" data-a="uchm" data-code="${esc(c.code)}">✏️</button></div>`).join('')}<button class="bt pr" style="margin-top:8px" data-a="uchm" data-code="">＋ নতুন চ্যানেল</button></div>
- <div class="uc"><b>GitHub সংযোগ</b><div class="mu2">"এখনই চালাও"-র জন্য। টোকেন শুধু এই ফোনে থাকে।</div><label class="uf">রিপো (owner/name)<input class="ui" value="${esc(g.repo)}" data-ug="gh_repo"></label><label class="uf">ব্রাঞ্চ<input class="ui" value="${esc(g.ref)}" data-ug="gh_ref"></label><label class="uf">Fine-grained token (শুধু Actions: Read and write)<input class="ui" type="password" value="${esc(g.token)}" data-ug="gh_token"></label></div>
+ <div class="uc"><b>GitHub সংযোগ</b><div class="mu2">"এখনই চালাও"-র জন্য। টোকেন শুধু এই ফোনে থাকে। পেস্ট করে নিচের বাটন চাপলে সেভ ও যাচাই হবে।</div><label class="uf">রিপো (owner/name)<input class="ui" value="${esc(g.repo)}" data-ug="gh_repo"></label><label class="uf">ব্রাঞ্চ<input class="ui" value="${esc(g.ref)}" data-ug="gh_ref"></label><label class="uf">Fine-grained token (শুধু Actions: Read and write)<input class="ui" type="password" value="${esc(g.token)}" data-ug="gh_token"></label><button class="bt pr" style="width:100%;padding:12px;margin-top:8px" data-a="ugsv">💾 সেভ করো ও যাচাই করো</button>${ugBox()}</div>
  <div class="uc"><b>নিরাপত্তা</b><div class="ur" style="margin-top:8px"><button class="bt" data-a="upin">PIN বদলাও</button><button class="bt rd2" data-a="ulgo">লগআউট</button></div></div>`}
 function upLink(){const ch=UP.S.channels||[],sy=S.ups||{},n=Object.keys(S.upd||{}).length,tot=S.slots.filter(s=>/^[A-Za-z]{2,3}$/.test((s.up||'').trim())).reduce((a,s)=>a+ytT(s).length,0),lim=+upCfg('daily_limit')||0,wn=tot>lim?`<div class="mu2" style="margin:6px 0;color:#c0392b">⚠️ মোট দৈনিক স্লট ${bn(tot)}টি, কিন্তু দৈনিক সর্বোচ্চ আপলোড ${bn(lim)} — সেটিংসে সীমা বাড়াও (আগে YouTube API কোটা দেখে নিয়ো)।</div>`:'';
  const rows=S.slots.map(s=>{const code=(s.up||'').toUpperCase(),rc=ch.find(c=>c.code===code),same=rc&&(rc.publish_times||[]).slice().sort().join()===ytT(s).join();let st=upTag('warn','কোড দাও');if(code)st=!rc?upTag('warn','আপলোডারে নেই'):(same?upTag('ok','✓ মিলেছে'):upTag('warn','সময় মেলেনি'));
@@ -582,7 +600,7 @@ function upPage(){const K=UPK(),V2=(UP.S&&UP.S.videos)||[];if(!UPT3.some(x=>x[0]
  hd=`<div class="uhd"><div class="uht"><b>পাবলিশ</b><small>${sub}</small></div>${bellBtn()}<button class="ib" data-a="uld" aria-label="রিফ্রেশ">${upIc('<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>')}</button></div>`;
  if(!K.pin)return hd+upLogin();if(!UP.S)return hd+`<div class="uc">${UP.err?'<span style="color:var(--rd)">'+esc(UP.err)+'</span>':'লোড হচ্ছে…'}</div>`;
  const ix=UPT3.findIndex(x=>x[0]===UP.tab),fn=[upHome,upStats,upSetAll][ix];
- return hd+`<div class="useg nosw" style="--i:${UPI}"><i class="usp"></i>${UPT3.map(x=>`<button class="${UP.tab===x[0]?'on':''}" data-a="utab" data-t="${x[0]}">${x[2]}${x[1]}</button>`).join('')}</div>`+fn()}
+ return hd+fn()}
 function upSlide(){const ix=Math.max(0,UPT3.findIndex(x=>x[0]===UP.tab));if(UPI===ix)return;requestAnimationFrame(()=>requestAnimationFrame(()=>{const e=document.querySelector('.useg');if(e)e.style.setProperty('--i',ix);UPI=ix}))}
 function navBar(){const b=document.querySelector('nav button.on'),i=document.getElementById('nbi');if(!b||!i)return;const x=b.offsetLeft+(b.offsetWidth-i.offsetWidth)/2;if(NBF){NBF=0;i.style.transition='none';i.style.transform='translateX('+x+'px)';void i.offsetWidth;i.style.transition=''}else i.style.transform='translateX('+x+'px)'}
 addEventListener('resize',navBar);
@@ -597,7 +615,10 @@ function upStock(){if(!S.ups||!S.ups.sync||!UP.S)return;S.upd=S.upd||{};if(!S.up
  (UP.S.videos||[]).forEach(v=>{if(v.status!=='published'||!v.created_at||v.created_at<S.upb)return;const s=S.slots.find(x=>x.up&&x.up.toUpperCase()===v.channel_code);if(!s)return;
   const fl=+S.upd[v.id]||0,base=String(v.file_name||'').replace(/\.[^.]+$/,'').replace(/^[A-Z]{2,3}[_\-\s]+/,''),keys=[upNorm(v.title),upNorm(base)],fut=v.scheduled_at&&new Date(v.scheduled_at)>new Date(),c=S.cm.find(x=>x.slot===s.id&&keys.includes(upNorm(x.name)));
   [['yt',1,!!v.external_id],['fb',2,/Facebook ✓/.test(v.note||'')]].forEach(([p,bit,done])=>{if(!done||(fl&bit))return;if(!(c&&c.mv&&c.mv[p]!==undefined))upMove(s,c,p,fut);S.upd[v.id]=(+S.upd[v.id]||0)|bit;ch++})});if(ch)save()}
-function render(){const a=document.getElementById('app');if(V==='u'&&document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&a.contains(document.activeElement))return;pfUpd();
+function ubUpd(){try{const e=document.getElementById('ub');if(!e)return;const on=V==='u'&&UPK().pin&&UP.S;if(!on){if(e.className){e.className='nosw';e.innerHTML='';e._h=''}document.body.classList.remove('hasub');return}
+ const nv=document.querySelector('nav');e.style.bottom=((nv?nv.offsetHeight:56)-14)+'px';e.className='nosw on';document.body.classList.add('hasub');
+ const h=UPT3.map(x=>`<button class="${UP.tab===x[0]?'on':''}" data-a="utab" data-t="${x[0]}"><span>${x[2]}</span>${x[1]}</button>`).join('');if(e._h!==h){e.innerHTML=h;e._h=h}}catch(_){}}
+function render(){ubUpd();const a=document.getElementById('app');if(V==='u'&&document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)&&a.contains(document.activeElement))return;pfUpd();
  ['h','e','u','s'].forEach(k=>document.getElementById('n'+k).className=V===k?'on':'');navBar();
  if(V==='u'){setH(a,upPage());upSlide();return}
  if(V==='e'){setH(a,elem());return}
@@ -656,7 +677,7 @@ document.addEventListener('click',e=>{if(LP){LP=0;return}
  if(a==='ssx'){const x=(S.ss||[]).find(z=>z.id===b.dataset.ssid);if(x&&confirm('সেশন বাতিল করবে? টপিকটা ব্যাংকে আগের জায়গায় ফিরে যাবে।')){S.ss=S.ss.filter(z=>z!==x);S.pd=(S.pd||[]).filter(p=>p.ss!==x.id);ssRestore(x);save();render();toast('↩️ টপিক ফিরে গেছে')}return}
  if(a==='tpl'){tpLoad();return}
  if(a==='tpsm'){CM.text=TPSAMPLE;const ta=document.querySelector('.fp [data-cf=text]');if(ta)ta.value=TPSAMPLE;const v=document.getElementById('tpv');if(v)v.innerHTML=tpPrevH(CM.text,CM.slot);return}
- if(a==='tpsv'){const R=tpSum(tpParse(CM.text,CM.slot));if(!R.ok.length){toast(R.dup.length?'সবই আগে থেকে আছে':'কোনো টপিক পাওয়া যায়নি');return}const t0=Date.now();R.ok.forEach((t,i)=>S.it.push({id:'i'+(t0+i)+Math.random().toString(36).slice(2,4),ct:t0+i,g:'top',slot:t.slot,name:t.name,date:'',text:t.text,grp:t.grp}));EG='top';save();closeMd();toast('✅ '+bn(R.ok.length)+'টি টপিক লোড হয়েছে'+(R.dup.length?' · '+bn(R.dup.length)+'টি বাদ':''),2600);return}
+ if(a==='tpsv'){const R=tpSum(tpParse(CM.text,CM.slot));if(!R.ok.length){toast(R.miss.length?'❓ চ্যানেল মেলেনি: '+R.miss.join(', ')+' — @ লাইনটা মুছে দাও':R.dup.length?'সবই আগে থেকে আছে':'কোনো টপিক পাওয়া যায়নি',3800);return}const t0=Date.now();R.ok.forEach((t,i)=>S.it.push({id:'i'+(t0+i)+Math.random().toString(36).slice(2,4),ct:t0+i,g:'top',slot:t.slot,name:t.name,date:'',text:t.text,grp:t.grp}));EG='top';save();closeMd();toast('✅ '+bn(R.ok.length)+'টি টপিক লোড হয়েছে'+(R.dup.length?' · '+bn(R.dup.length)+'টি বাদ':'')+(R.miss.length?' · চ্যানেল মেলেনি: '+R.miss.join(', '):''),3200);return}
  if(a==='tfs'){TPF=b.dataset.s||'';render();return}
  if(a==='tgx'){TPX[b.dataset.k]=b.dataset.o==='1'?0:1;render();return}
  if(a==='tgr'){const sid=b.dataset.s,gn=decodeURIComponent(b.dataset.gn),nn=(prompt('গ্রুপের নতুন নাম',gn)||'').trim();if(nn&&nn!==gn){tpAll().forEach(i=>{if(i.slot===sid&&(i.grp||TPG)===gn)i.grp=nn});TPX[sid+'|'+nn]=1;save();render()}return}
@@ -671,6 +692,7 @@ document.addEventListener('click',e=>{if(LP){LP=0;return}
   if(a==='ufl'){UP.flt=(b.classList.contains('us')&&UP.flt===b.dataset.f)?'all':b.dataset.f;render();return}
   if(a==='uld'){upLoad().then(()=>toast('হালনাগাদ হয়েছে'));return}
   if(a==='uldr'){upLoadRun();return}
+  if(a==='ugsv'){ugSave();return}
   if(a==='uscan'){upRunNow(0,1);return}
   if(a==='ulogin'){const p=(document.getElementById('up_pin')||{}).value||'';if(!p.trim()){toast('PIN দাও');return}localStorage.ap_pin=p.trim();const u=(document.getElementById('up_url')||{}).value,k=(document.getElementById('up_key')||{}).value;if(u)localStorage.ap_url=u.trim();if(k)localStorage.ap_key=k.trim();UP.S=null;UP.err='';render();upLoad().then(()=>{if(UP.err)localStorage.removeItem('ap_pin');else upSync(1)});return}
   if(a==='urun'){upRunNow(b.dataset.b==='1');return}
@@ -766,6 +788,7 @@ document.addEventListener('click',e=>{if(LP){LP=0;return}
  render()});
 document.addEventListener('input',e=>{const el=e.target,id=(document.querySelector('.sh [data-a=dl]')||{dataset:{}}).dataset.id;
  if(el.dataset.cf){CM[el.dataset.cf]=el.value;return}
+ if(el.dataset.ug){UP.gd=UP.gd||{};UP.gd[el.dataset.ug]=el.value;return}
  if(el.dataset.gtn){const g=S.gr.find(x=>x.id===EG);const o=g&&g.tk&&g.tk.opts.find(z=>z.id===el.dataset.gtn);if(o){o.n=el.value;save()}return}
  if(!id)return;const s=sl(id);
  if(el.dataset.ef){s[el.dataset.ef]=el.value;save()}
@@ -791,7 +814,7 @@ document.addEventListener('pointermove',e=>{if(!dr)return;const t=document.eleme
 const endDrag=()=>{if(!dr)return;dr.classList.remove('dg');dr=null;const ids=[...document.querySelectorAll('.card')].map(c=>c.dataset.id);S.tasks[D].sort((x,y)=>ids.indexOf(x.id)-ids.indexOf(y.id));save();document.getElementById('app')._h=0;render()};
 document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 const tick=()=>{auto();purge();notify();snap();if(!MD&&!dr&&D===td()&&V!=='s')render()};setInterval(tick,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();pull(0,1)}else if(isDirty()){clearTimeout(pt);push(1,1)}});addEventListener('pagehide',()=>{if(isDirty()){clearTimeout(pt);push(1,1)}});
-setInterval(async()=>{if(document.hidden||MD||dr||PU)return;try{if(isDirty()){push(1);return}const ct=await peek();if(ct>=0&&ct!==(S.ts||0))pull(0,1);else setSyn('ok')}catch(e){setSyn('er')}},15000);setSyn(isDirty()?'wt':'ok');addEventListener('online',()=>{pull(0,1)});document.addEventListener('toggle',e=>{FOS[e.target.id]=e.target.open},true);document.addEventListener('change',e=>{const el=e.target,d=el.dataset||{};if(d.uk){let v=el.value;if(d.ut==='n')v=+v;else if(d.ut==='t')v=v.split(',').map(z=>z.trim()).filter(Boolean);upCmd('set_setting',null,{key:d.uk,value:v})}else if(d.ug){localStorage[d.ug]=el.value.trim();if(d.ug==='gh_token'){upLoadRun();toast('সেভ হয়েছে')}}else if(d.uc){const s=sl(d.uc);if(s){s.up=el.value.trim().toUpperCase().slice(0,3);save();if(V==='u')render();upSoon()}}});setTimeout(()=>{if(UPK().pin)upLoad(1)},4000);setInterval(()=>{if(document.visibilityState==='visible'&&UPK().pin)upLoad(1)},300000);setInterval(()=>{const e=document.getElementById('cpop');if(MD&&e)cardPop(e.dataset.id)},20000);document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.ex)return;const b=document.querySelector('.sh [data-a=dl]'),s=b&&sl(b.dataset.id);if(!s)return;setPhone(s,el.dataset.ex,Math.max(0,+el.value||0));save();el.value=phN(s,el.dataset.ex)});
+setInterval(async()=>{if(document.hidden||MD||dr||PU)return;try{if(isDirty()){push(1);return}const ct=await peek();if(ct>=0&&ct!==(S.ts||0))pull(0,1);else setSyn('ok')}catch(e){setSyn('er')}},15000);setSyn(isDirty()?'wt':'ok');addEventListener('online',()=>{pull(0,1)});document.addEventListener('toggle',e=>{FOS[e.target.id]=e.target.open},true);document.addEventListener('change',e=>{const el=e.target,d=el.dataset||{};if(d.uk){let v=el.value;if(d.ut==='n')v=+v;else if(d.ut==='t')v=v.split(',').map(z=>z.trim()).filter(Boolean);upCmd('set_setting',null,{key:d.uk,value:v})}else if(d.ug){/* বাটন চাপলে সেভ হবে — অটো নয় */}else if(d.uc){const s=sl(d.uc);if(s){s.up=el.value.trim().toUpperCase().slice(0,3);save();if(V==='u')render();upSoon()}}});setTimeout(()=>{if(UPK().pin)upLoad(1)},4000);setInterval(()=>{if(document.visibilityState==='visible'&&UPK().pin)upLoad(1)},300000);setInterval(()=>{const e=document.getElementById('cpop');if(MD&&e)cardPop(e.dataset.id)},20000);document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.ex)return;const b=document.querySelector('.sh [data-a=dl]'),s=b&&sl(b.dataset.id);if(!s)return;setPhone(s,el.dataset.ex,Math.max(0,+el.value||0));save();el.value=phN(s,el.dataset.ex)});
 auto();purge();notify();render();pull().then(snap);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 

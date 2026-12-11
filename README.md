@@ -15,4 +15,4 @@ GitHub Pages-এ হোস্ট করার জন্য তৈরি। ফ�
 4. ফোনের Chrome-এ খুলে ⋮ → "Add to Home screen / Install app"।
 
 ## আপডেট দেওয়ার সময়
-`index.html` বদলালে GitHub-এ replace করো। পুরোনো ভার্সন দেখালে `sw.js`-এর `vm-v34` সংখ্যা বাড়াও।
+`index.html` বদলালে GitHub-এ replace করো। পুরোনো ভার্সন দেখালে `sw.js`-এর `vm-v36` সংখ্যা বাড়াও।
