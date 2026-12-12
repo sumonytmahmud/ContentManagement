@@ -1,4 +1,4 @@
-const C='vm-v42',F=['./','index.html','manifest.webmanifest','icon.svg'];
+const C='vm-v43',F=['./','index.html','manifest.webmanifest','icon.svg'];
 
 self.addEventListener('install',e=>{
   // একটি ফাইল না পেলেও পুরো ইনস্টল যেন ভেঙে না যায়
