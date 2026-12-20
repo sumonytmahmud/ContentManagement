@@ -394,7 +394,6 @@ function sxOpen(k){SXK=k;const g=aGrp(k);if(!g)return;CM={slot:(S.slots[0]||{}).
  showMd(`<div class="fh2"><button class="fx" data-a="ecl" aria-label="বন্ধ">✕</button><h3>📥 স্ক্রিপ্ট লোড · ${k==='l'?'লং':'শর্টস'}</h3><button class="fs" data-a="sxs">✓ যোগ করো</button></div><div class="fb"><label class="el"><span>চ্যানেল</span><select data-cf="slot">${S.slots.map(x=>`<option value="${x.id}" ${x.id===CM.slot?'selected':''}>${esc(x.name+(x.type?' · '+x.type:''))}</option>`).join('')}</select></label><label class="el tx"><span>স্ক্রিপ্ট — পুরো লেখা পেস্ট করো</span><textarea data-cf="text" data-sx="1" placeholder="### ভিডিও ১ — শিরোনাম&#10;ভয়েসওভারের লেখা…&#10;***&#10;### ভিডিও ২ — শিরোনাম"></textarea></label><div id="sxv" class="cmt" style="margin:8px 0">${sxPrevH()}</div></div><div class="ft"><button class="bt sv" data-a="sxs">✓ যোগ করো</button></div>`,true)}
 document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!(el.dataset.sx||el.dataset.cf==='slot'))return;if(!document.getElementById('sxv'))return;clearTimeout(SXT);SXT=setTimeout(()=>{const w=document.getElementById('sxv');if(w)w.innerHTML=sxPrevH()},150)});
 function auMig(){if(!S||!S.gr||!S.it)return;let ch=0;['l','s'].forEach(k=>{const g=aGrp(k);if(!g||!g.tk||!g.tk.on)return;g.tk.opts=g.tk.opts||[];if(g.tk.opts.some(o=>o.id==='au'))return;if(!gOp(g).length){g.tk.opts=[{id:'vd',n:'🎬 ভিডিও তৈরি হয়েছে'}];S.it.forEach(i=>{if(i.g===g.id&&i.tk){i.td=i.td||{};i.td.vd=1}})}g.tk.opts.unshift({id:'au',n:'🎙️ অডিও তৈরি হয়েছে',lock:1});S.it.forEach(i=>{if(i.g===g.id){i.td=i.td||{};i.td.au=1}});ch=1});if(ch){S.ts=Date.now();loc()}}
-try{auMig()}catch(e){}
 let DS={};
 function useAcc(o){const s=sl(o.from||o.slot);if(!s||!o.acc)return;(s.ac||[]).forEach(a=>{if(a.id===o.acc.a||a.id===o.acc.v){const n=Date.now();a.lu=n;a.ul=0;a.us=(a.us||[]).filter(x=>x>n-864e5).concat(n)}})}
 function dnOpen(by){const s=sl(DS.id);cmModal({slot:DS.id,from:DS.id,pd:DS.pd||undefined,name:'',date:defDate(s),text:'',acc:by?null:{a:DS.a,v:DS.v}})}
@@ -546,13 +545,14 @@ function gsheet(){const g=S.gr.find(x=>x.id===EG)||S.gr[0],on=g.id==='pin'||(g.t
 
 /* ===== ভিডিও টপিক ব্যাংক (ক্রিয়েট → 💡 ভিডিও টপিক) ===== */
 let TPF='',TPX={};
-const BUILD='v52 · ২০২৬-১২-২০',AK=[['l','লং'],['s','শর্টস']],aGrp=k=>S.gr.find(g=>/অডিও\s*স্টক/.test(g.name)&&(k==='l'?/লং|long/i:/শর্টস|short/i).test(g.name)),aDone=i=>{const T=tkSt(i);if(!T)return false;if(!T.o.length)return T.st===2;const o=T.o.filter(x=>x.id!=='au');return o.length>0&&o.every(x=>i.td&&i.td[x.id])},aAud=i=>{const g=S.gr.find(x=>x.id===i.g);if(!g||!(g.tk&&g.tk.on&&gOp(g).some(o=>o.id==='au')))return true;return !!(i.td&&i.td.au)},
+const BUILD='v53 · ২০২৬-১২-২০',AK=[['l','লং'],['s','শর্টস']],aGrp=k=>S.gr.find(g=>/অডিও\s*স্টক/.test(g.name)&&(k==='l'?/লং|long/i:/শর্টস|short/i).test(g.name)),aDone=i=>{const T=tkSt(i);if(!T)return false;if(!T.o.length)return T.st===2;const o=T.o.filter(x=>x.id!=='au');return o.length>0&&o.every(x=>i.td&&i.td[x.id])},aAud=i=>{const g=S.gr.find(x=>x.id===i.g);if(!g||!(g.tk&&g.tk.on&&gOp(g).some(o=>o.id==='au')))return true;return !!(i.td&&i.td.au)},
  aAll=(sid,k)=>{const g=aGrp(k);return g?S.it.filter(i=>i.g===g.id&&(!sid||i.slot===sid)).sort((x,y)=>(x.ct||0)-(y.ct||0)):[]},
  aBusy=()=>new Set((S.ss||[]).map(x=>x.t&&x.t.sid).filter(Boolean)),aRem=(sid,k)=>{const b=aBusy();return aAll(sid,k).filter(i=>!aDone(i)&&aAud(i)&&!b.has(i.id))},aPend=(sid,k)=>aAll(sid,k).filter(i=>!aDone(i)&&!aAud(i)),
  aCode=s=>slotCode(s)||String(s.name||'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
 const aKindG=g=>{if(!g)return '';const l=aGrp('l'),sg=aGrp('s');return l&&g.id===l.id?'l':sg&&g.id===sg.id?'s':''},aKindOf=it=>it?aKindG(S.gr.find(g=>g.id===it.g)):'',
  vPool=()=>(S.pool||[]).filter(a=>a.k!=='a'),vkT=a=>a.vk?`<small>${a.vk==='l'?'লং':'শর্টস'}</small>`:'',vAcc=(s,k)=>((s&&s.ac)||[]).filter(a=>a.k!=='a'&&(!k||!a.vk||a.vk===k)),
  LWN=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],LWD=[6,0,1,2,3];
+try{auMig()}catch(e){}
 function lwOf(s){const i=Math.max(0,S.slots.indexOf(s));return (S.lw&&S.lw[s.id])||{d:LWD[i%5],t:'20:00'}}
 function lwNext(s){const c=lwOf(s),n=new Date(),p=String(c.t||'20:00').split(':').map(Number),d=new Date(n.getFullYear(),n.getMonth(),n.getDate(),p[0]||0,p[1]||0);d.setDate(d.getDate()+(c.d-n.getDay()+7)%7);if(d<n)d.setDate(d.getDate()+7);return d}
 function lwTxt(s){const c=lwOf(s),d=lwNext(s),n=new Date(),k=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return {day:LWN[c.d],t:f12(mins(c.t||'20:00')),k,txt:k===0?'আজ':k===1?'আগামীকাল':bn(k)+' দিন বাকি'}}
