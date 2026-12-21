@@ -546,7 +546,7 @@ function gsheet(){const g=S.gr.find(x=>x.id===EG)||S.gr[0],on=g.id==='pin'||(g.t
 
 /* ===== ভিডিও টপিক ব্যাংক (ক্রিয়েট → 💡 ভিডিও টপিক) ===== */
 let TPF='',TPX={};
-const BUILD='v57 · ২০২৬-১২-২১',AK=[['l','লং'],['s','শর্টস']],aGrp=k=>S.gr.find(g=>/অডিও\s*স্টক/.test(g.name)&&(k==='l'?/লং|long/i:/শর্টস|short/i).test(g.name)),aDone=i=>{const T=tkSt(i);if(!T)return false;if(!T.o.length)return T.st===2;const o=T.o.filter(x=>x.id!=='au');return o.length>0&&o.every(x=>i.td&&i.td[x.id])},aAud=i=>{const g=S.gr.find(x=>x.id===i.g);if(!g||!(g.tk&&g.tk.on&&gOp(g).some(o=>o.id==='au')))return true;return !!(i.td&&i.td.au)},
+const BUILD='v59 · ২০২৬-১২-২১',AK=[['l','লং'],['s','শর্টস']],aGrp=k=>S.gr.find(g=>/অডিও\s*স্টক/.test(g.name)&&(k==='l'?/লং|long/i:/শর্টস|short/i).test(g.name)),aDone=i=>{const T=tkSt(i);if(!T)return false;if(!T.o.length)return T.st===2;const o=T.o.filter(x=>x.id!=='au');return o.length>0&&o.every(x=>i.td&&i.td[x.id])},aAud=i=>{const g=S.gr.find(x=>x.id===i.g);if(!g||!(g.tk&&g.tk.on&&gOp(g).some(o=>o.id==='au')))return true;return !!(i.td&&i.td.au)},
  aAll=(sid,k)=>{const g=aGrp(k);return g?S.it.filter(i=>i.g===g.id&&(!sid||i.slot===sid)).sort((x,y)=>(x.ct||0)-(y.ct||0)):[]},
  aBusy=()=>new Set((S.ss||[]).map(x=>x.t&&x.t.sid).filter(Boolean)),aRem=(sid,k)=>{const b=aBusy();return aAll(sid,k).filter(i=>!aDone(i)&&aAud(i)&&!b.has(i.id))},aPend=(sid,k)=>aAll(sid,k).filter(i=>!aDone(i)&&!aAud(i)),
  aCode=s=>slotCode(s)||String(s.name||'').split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
